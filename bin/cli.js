@@ -972,7 +972,7 @@ ${colors.bright}${colors.green}NEXT STEPS AFTER CREATION${colors.reset}
      • DATABASE_URL              - PostgreSQL connection string
      • BETTER_AUTH_SECRET        - Random secret (min 32 chars)
      • BETTER_AUTH_URL           - Your app URL
-     • OPENAI_API_KEY            - Get from platform.openai.com
+     • AI_GATEWAY_API_KEY        - Get from vercel.com/ai-gateway
      • EXA_API_KEY               - Get from exa.ai (optional)
 
     ${colors.yellow}3.${colors.reset} Push database schema: ${colors.cyan}npm run db:push${colors.reset}

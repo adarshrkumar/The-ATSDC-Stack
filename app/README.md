@@ -8,7 +8,7 @@ This is the main Astro application for the ATSDC Stack.
 
 - Node.js >= 18.0.0
 - PostgreSQL database (Vercel Postgres, Neon, or local)
-- API keys for BetterAuth, OpenAI, and optionally Exa
+- API keys for BetterAuth, Vercel AI Gateway, and optionally Exa
 
 ### Installation
 
@@ -34,8 +34,8 @@ DATABASE_URL="postgresql://user:password@localhost:5432/dbname"
 BETTER_AUTH_SECRET="your-secret-key-min-32-chars"
 BETTER_AUTH_URL="http://localhost:4321"
 
-# OpenAI (for Vercel AI SDK)
-OPENAI_API_KEY="sk-..."
+# Vercel AI Gateway (for Vercel AI SDK)
+AI_GATEWAY_API_KEY="..."
 
 # Exa Search (optional)
 EXA_API_KEY="..."
@@ -174,10 +174,12 @@ export const auth = betterAuth({
 Chat endpoint example in `src/pages/api/chat.ts`:
 
 ```typescript
-import { OpenAI } from 'ai';
+import { streamText } from 'ai';
 
 export const POST: APIRoute = async ({ request }) => {
-    // AI chat implementation
+    const { messages } = await request.json();
+    const result = streamText({ model: 'openai/gpt-4o', messages });
+    return result.toUIMessageStreamResponse();
 };
 ```
 
@@ -210,7 +212,7 @@ Make sure to set these environment variables in your Vercel project settings:
 - `DATABASE_URL`
 - `BETTER_AUTH_SECRET`
 - `BETTER_AUTH_URL`
-- `OPENAI_API_KEY`
+- `AI_GATEWAY_API_KEY`
 - `EXA_API_KEY` (optional)
 
 ## 📚 Documentation

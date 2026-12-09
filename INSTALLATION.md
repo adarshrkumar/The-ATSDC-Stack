@@ -72,7 +72,7 @@ npm install -D sass@latest
 ### AI Integration (Vercel AI SDK)
 
 ```bash
-npm install ai@latest @ai-sdk/openai@latest
+npm install ai@^6
 ```
 
 ### Unique IDs (NanoID)
@@ -112,8 +112,7 @@ npm install \
   @astrojs/check@latest \
   @neondatabase/serverless@latest \
   better-auth@latest \
-  ai@latest \
-  @ai-sdk/openai@latest \
+  ai@^6 \
   drizzle-orm@latest \
   nanoid@latest \
   postgres@latest \
@@ -210,7 +209,7 @@ cat > .env.example << 'EOF'
 DATABASE_URL="postgresql://user:password@localhost:5432/dbname"
 BETTER_AUTH_SECRET="your-secret-key-min-32-chars"
 BETTER_AUTH_URL="http://localhost:4321"
-OPENAI_API_KEY="sk-..."
+AI_GATEWAY_API_KEY="..."
 EOF
 ```
 
@@ -344,7 +343,7 @@ vercel --prod
 vercel env add DATABASE_URL
 vercel env add BETTER_AUTH_SECRET
 vercel env add BETTER_AUTH_URL
-vercel env add OPENAI_API_KEY
+vercel env add AI_GATEWAY_API_KEY
 ```
 
 ## Support

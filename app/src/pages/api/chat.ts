@@ -1,14 +1,14 @@
 import type { APIRoute } from 'astro';
-import { streamText } from 'ai';
+import { createGateway, streamText } from 'ai';
 import { z } from 'zod';
 
 /**
  * Vercel AI SDK Chat API Route
  * Uses AI Gateway pattern - no provider-specific packages needed!
- * Just pass model strings like 'openai/gpt-4o' or 'anthropic/claude-3-5-sonnet-20241022'
+ * Just pass model strings like 'openai/gpt-4o' or 'anthropic/claude-sonnet-4.5'
  *
- * Environment variables required:
- * - OPENAI_API_KEY: Your OpenAI API key (or other provider keys)
+ * Environment variables:
+ * - AI_GATEWAY_API_KEY: Your Vercel AI Gateway key (optional on Vercel, which can use OIDC)
  */
 
 // Validate request schema
@@ -26,36 +26,24 @@ const requestSchema = z.object({
 
 export const POST: APIRoute = async ({ request }) => {
     try {
-        // Validate API key
-        if (!import.meta.env.OPENAI_API_KEY && !process.env.OPENAI_API_KEY) {
-            return new Response(
-                JSON.stringify({
-                    error: 'OPENAI_API_KEY is not configured',
-                }),
-                {
-                    status: 500,
-                    headers: {
-                        'Content-Type': 'application/json',
-                    },
-                }
-            );
-        }
-
         // Parse and validate request body
         const body = await request.json();
         const validatedData = requestSchema.parse(body);
 
         // Stream the response using Vercel AI SDK with AI Gateway
+        const gateway = createGateway({
+            apiKey: import.meta.env.AI_GATEWAY_API_KEY || process.env.AI_GATEWAY_API_KEY,
+        });
+
         const result = streamText({
-            model: validatedData.model, // Use model string directly (e.g., 'openai/gpt-4o')
+            model: gateway(validatedData.model), // e.g., 'openai/gpt-4o'
             messages: validatedData.messages,
             temperature: validatedData.temperature,
-            maxTokens: validatedData.maxTokens,
-            apiKey: import.meta.env.OPENAI_API_KEY || process.env.OPENAI_API_KEY,
+            maxOutputTokens: validatedData.maxTokens,
         });
 
         // Return the stream response
-        return result.toDataStreamResponse();
+        return result.toUIMessageStreamResponse();
     } catch (error) {
         // Handle Zod validation errors
         if (error instanceof z.ZodError) {

@@ -76,7 +76,7 @@ Required environment variables:
 - `DATABASE_URL` - PostgreSQL connection string
 - `BETTER_AUTH_SECRET` - BetterAuth secret key (min 32 chars)
 - `BETTER_AUTH_URL` - App URL for BetterAuth (e.g. http://localhost:4321)
-- `OPENAI_API_KEY` - OpenAI API key (for AI features)
+- `AI_GATEWAY_API_KEY` - Vercel AI Gateway key (for AI features)
 
 ### 2. Database Setup
 
@@ -301,7 +301,7 @@ export const POST: APIRoute = async ({ request }) => {
 
 The stack includes Vercel AI SDK with AI Gateway for seamless AI integration - no provider-specific packages needed!
 
-**Note:** AI Gateway requires Vercel AI SDK v5.0.0 or later (already configured in this stack).
+**Note:** This stack uses Vercel AI SDK v6.
 
 ```typescript
 // src/pages/api/chat.ts
@@ -313,18 +313,17 @@ export const POST: APIRoute = async ({ request }) => {
 
   const result = streamText({
     model: 'openai/gpt-4o',  // Use model string directly - supports any provider
-    messages,
-    apiKey: process.env.OPENAI_API_KEY,
+    messages, // The gateway reads AI_GATEWAY_API_KEY from the environment
   });
 
-  return result.toDataStreamResponse();
+  return result.toUIMessageStreamResponse();
 };
 ```
 
 **Supported model formats:**
 
 - OpenAI: `openai/gpt-4.1`, `openai/o4-mini`
-- Anthropic: `anthropic/claude-3-5-sonnet-20241022`
+- Anthropic: `anthropic/claude-sonnet-4.5`
 - Google: `google/gemini-1.5-pro`
 - And many more providers without extra dependencies!
 
@@ -385,7 +384,7 @@ Set these in your Vercel project settings:
 - `DATABASE_URL`
 - `BETTER_AUTH_SECRET`
 - `BETTER_AUTH_URL`
-- `OPENAI_API_KEY`
+- `AI_GATEWAY_API_KEY`
 
 ## 📚 Documentation
 

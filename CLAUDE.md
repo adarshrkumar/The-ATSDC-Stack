@@ -78,7 +78,7 @@ export const DELETE: APIRoute = async ({ request, url }) => { ... }
 
 **Example:** See `app/src/pages/api/posts.ts` for complete CRUD implementation
 
-### AI Integration (Vercel AI SDK v5+)
+### AI Integration (Vercel AI SDK v6)
 
 **Location:** `app/src/pages/api/chat.ts`
 
@@ -88,12 +88,11 @@ export const DELETE: APIRoute = async ({ request, url }) => { ... }
 import { streamText } from 'ai';
 
 const result = streamText({
-  model: 'openai/gpt-4o',  // or 'anthropic/claude-3-5-sonnet-20241022'
-  messages: validatedData.messages,
-  apiKey: process.env.OPENAI_API_KEY,  // Pass the appropriate API key
+  model: 'openai/gpt-4o',  // or 'anthropic/claude-sonnet-4.5'
+  messages: validatedData.messages,  // Gateway reads AI_GATEWAY_API_KEY
 });
 
-return result.toDataStreamResponse();
+return result.toUIMessageStreamResponse();
 ```
 
 **Supported formats:** `openai/`, `anthropic/`, `google/`, etc.
@@ -172,7 +171,7 @@ import '@/styles/components/card.scss';
 - `DATABASE_URL` - PostgreSQL connection string
 - `BETTER_AUTH_SECRET` - BetterAuth secret key (min 32 chars)
 - `BETTER_AUTH_URL` - App URL for BetterAuth (e.g. <http://localhost:4321>)
-- `OPENAI_API_KEY` - OpenAI API key (for AI features)
+- `AI_GATEWAY_API_KEY` - Vercel AI Gateway key (for AI features)
 
 **Setup:** Copy `.env.example` to `.env` and fill in values
 
